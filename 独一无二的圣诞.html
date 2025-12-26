@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>2025 圣诞灵魂形态</title>
+    <meta property="og:title" content="你的圣诞灵魂形态是？">
+    <meta property="og:description" content="平行宇宙的平安夜，测测你的真实灵魂形态。">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Italiana&family=Noto+Serif+SC:wght@300;400;700&family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-gradient: radial-gradient(circle at 50% 30%, #1a1f35 0%, #000 80%);
+            --gold: #C89F30;
+            --paper: #F4F2E8;
+            --ink: #2A2A2A;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            margin: 0; background: var(--bg-deep); color: #fff;
+            font-family: 'Lato', sans-serif;
+            min-height: 100vh; overflow-x: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .ambient-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: var(--bg-gradient); }
+        .noise { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.05; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); }
+        .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='1' fill='white' opacity='0.3'/%3E%3Ccircle cx='50' cy='40' r='1.5' fill='white' opacity='0.2'/%3E%3Ccircle cx='80' cy='20' r='0.8' fill='white' opacity='0.4'/%3E%3C/svg%3E"); animation: snowFall 25s linear infinite; }
+        @keyframes snowFall { from {background-position: 0 0;} to {background-position: 0 500px;} }
+
+        /* 核心容器垂直居中修正 */
+        .container { width: 100%; max-width: 420px; padding: 20px; position: relative; z-index: 10; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; min-height: 100vh; }
+        .hidden { display: none !important; }
+
+        /* BGM */
+        .bgm-float {
+            position: fixed; top: 20px; right: 20px; z-index: 100;
+            background: rgba(0,0,0,0.4); backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 6px 12px; border-radius: 50px;
+            display: flex; align-items: center; gap: 6px; cursor: pointer; transition: 0.3s;
+        }
+        .bgm-float.active { border-color: var(--gold); }
+        .bgm-label { font-size: 0.65rem; color: rgba(255,255,255,0.7); font-family: 'Cinzel', serif; letter-spacing: 1px; }
+        .music-bars span { display: block; width: 2px; height: 8px; background: rgba(255,255,255,0.4); margin: 0 1px; }
+        .bgm-float.active .music-bars span { background: var(--gold); animation: sound 1s infinite; }
+        .bgm-float.active .music-bars span:nth-child(2) { animation-delay: 0.2s; }
+        @keyframes sound { 0%,100%{height:4px} 50%{height:12px} }
+
+        /* 首页 */
+        .hero { text-align: center; animation: fadeIn 1s ease; margin-bottom: 20px;}
+        .logo-text { font-size: 3.5rem; margin-bottom: 15px; animation: float 6s infinite ease-in-out; }
+        .hero h1 { 
+            font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 2.4rem; margin: 5px 0 15px;
+            background: linear-gradient(to bottom, #fff 20%, #a5b4fc 100%); -webkit-background-clip: text; color: transparent;
+        }
+        .hero p { color: #94a3b8; font-family: 'Cinzel', serif; letter-spacing: 2px; font-size: 0.7rem; opacity: 0.7; }
+        .input-group { border-bottom: 1px solid rgba(255,255,255,0.2); width: 80%; margin: 30px auto; }
+        .name-input { width: 100%; background: transparent; border: none; color: #F9E59F; padding: 10px; font-family: 'Playfair Display', serif; font-size: 1.2rem; text-align: center; outline: none; }
+        .btn-main {
+            background: linear-gradient(135deg, #F2F0E9, #D8D4C5); color: #000; border: none; padding: 12px 40px; border-radius: 2px; cursor: pointer;
+            margin: 30px auto 0; display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 5px 20px rgba(255,255,255,0.08); width: 100%;
+        }
+        .btn-cn { font-family: 'Noto Serif SC', serif; font-size: 1.1rem; font-weight: bold; letter-spacing: 2px; }
+        .btn-en { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 1px; opacity: 0.6; }
+
+        /* 答题卡 */
+        .quiz-container { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 30px 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .q-progress { font-family: 'Cinzel'; font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-bottom: 20px; text-align: center; letter-spacing: 2px; }
+        .q-text { font-family: 'Noto Serif SC', serif; font-size: 1.2rem; line-height: 1.5; margin-bottom: 30px; min-height: 3em; text-align: center; }
+        .option { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.15); padding: 15px; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-radius: 2px; opacity: 0; transform: translateY(10px); }
+        .option.selected { background: var(--gold); border-color: var(--gold); color: #000; font-weight: bold; }
+        .nav-btns { display: flex; gap: 10px; margin-top: 30px; }
+        .btn-nav { flex: 1; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; border-radius: 2px; }
+        .btn-nav.next { background: #fff; color: #000; border: none; }
+        .btn-nav:disabled { opacity: 0.4; }
+
+        /* 结果信封 - 完美版 */
+        .ticket-card {
+            background: var(--paper); color: var(--ink); width: 100%; border-radius: 3px;
+            position: relative; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+            border: 1px solid #d1d1d1; transform-style: preserve-3d; animation: cardEntrance 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        /* 内部金框 */
+        .ticket-inner { position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; border: 1px solid rgba(200, 159, 48, 0.4); pointer-events: none; z-index: 1; }
+        
+        /* 修复：顶部标题 - 奢华证书风 */
+        .cert-header {
+            text-align: center; padding-top: 35px; padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.1); margin: 0 25px 25px;
+        }
+        .cert-title {
+            font-family: 'Cinzel', serif; font-weight: 700; color: #1a1a1a;
+            font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+            display: inline-block; position: relative; padding: 0 10px;
+        }
+        /* 标题两侧的装饰线 */
+        .cert-title::before, .cert-title::after {
+            content: "•"; color: var(--gold); position: absolute; top: 0; font-size: 1rem; line-height: 0.8;
+        }
+        .cert-title::before { left: -15px; }
+        .cert-title::after { right: -15px; }
+        
+        .t-content { padding: 0 30px 40px; text-align: center; position: relative; z-index: 2; }
+        
+        .holder-row { font-family: 'Noto Serif SC'; font-size: 0.9rem; color: #666; margin-bottom: 25px; border-bottom: 1px dashed #ccc; padding-bottom: 5px; display: inline-block;}
+        .holder-name { font-family: 'Playfair Display'; font-size: 1.3rem; color: #000; font-weight: bold; margin-left: 5px;}
+
+        .trait-tag { background: #000; color: #fff; padding: 3px 10px; font-size: 0.6rem; letter-spacing: 1px; font-family: 'Cinzel'; display: inline-block; margin-bottom: 10px; }
+        .main-icon { font-size: 5rem; margin: 0 0 15px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1)); animation: float 4s infinite; }
+        .main-title { font-family: 'Noto Serif SC', serif; font-size: 2rem; font-weight: 700; margin: 0; color: #1a1a1a; }
+        .sub-title { font-family: 'Italiana'; color: #666; font-size: 1rem; margin-top: 5px; margin-bottom: 30px; letter-spacing: 1px; }
+
+        .stamp { border: 2px solid #991B1B; color: #991B1B; padding: 5px 15px; display: inline-block; transform: rotate(-5deg); margin-bottom: 25px; opacity: 0.8; border-radius: 4px; }
+        .stamp-t { font-size: 0.5rem; text-transform: uppercase; letter-spacing: 1px; display: block; }
+        .stamp-v { font-family: 'Noto Serif SC'; font-size: 1rem; font-weight: bold; }
+
+        .music-bar { display: flex; align-items: center; gap: 10px; padding: 10px; border-top: 1px solid #eee; border-bottom: 1px solid #eee; margin-bottom: 25px; cursor: pointer; }
+        .play-tri { width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--gold); }
+
+        .desc { font-family: 'Noto Serif SC'; font-size: 0.9rem; line-height: 1.8; color: #444; text-align: justify; margin-bottom: 20px; font-weight: 400; }
+        .footer { border-top: 1px dotted #999; padding-top: 15px; display: flex; justify-content: space-between; font-family: 'Cinzel'; font-size: 0.6rem; color: #888; }
+
+        .action-btns { display: flex; gap: 10px; margin-top: 25px; width: 100%; }
+        .act-btn { flex: 1; padding: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff; cursor: pointer; border-radius: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .act-btn.pri { background: #fff; color: #000; border: none; }
+
+        /* 彩蛋 */
+        .legendary .ticket-card { background: #111; color: #D4AF37; }
+        .legendary .cert-title { color: #D4AF37; }
+        .legendary .holder-row { color: #888; border-bottom-color: #444; }
+        .legendary .holder-name { color: #fff; }
+        .legendary .trait-tag { background: linear-gradient(to right, #D4AF37, #FCD34D); color: #000; }
+        .legendary .main-title { color: #D4AF37; }
+        .legendary .desc { color: #ccc; }
+        .legendary .stamp { border-color: #D4AF37; color: #D4AF37; }
+        .legendary .music-bar { border-color: #333; }
+
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        @keyframes fadeInSlow { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes slideUp { to{opacity:1;transform:translateY(0)} }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+        @keyframes cardEntrance { from{opacity:0;transform:rotateX(20deg) translateY(50px)} to{opacity:1;transform:rotateX(0) translateY(0)} }
+
+        #img-output { width: 100%; border-radius: 2px; display: none; margin-top: 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+    </style>
+</head>
+<body>
+
+<div class="ambient-bg"></div>
+<div class="noise"></div>
+<div class="snow"></div>
+
+<audio id="bgm" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/11/22/audio_febc508520.mp3" type="audio/mpeg">
+</audio>
+
+<div class="bgm-float" id="bgm-btn" onclick="app.toggleBGM()">
+    <div class="music-bars"><span></span><span></span><span></span></div>
+    <span class="bgm-label" id="bgm-txt">BGM OFF</span>
+</div>
+
+<div class="container">
+    <div id="page-home" class="hero">
+        <div class="logo-text">✨</div>
+        <h1>圣诞灵魂形态</h1>
+        <p>CHRISTMAS SOUL FORM 2025</p>
+        <div class="input-group">
+            <input type="text" id="username" class="name-input" placeholder="请输入你的名字 / Name" maxlength="12" autocomplete="off">
+        </div>
+        <button class="btn-main" onclick="app.start()">
+            <span class="btn-cn">开始旅程</span>
+            <span class="btn-en">BEGIN JOURNEY</span>
+        </button>
+        <div style="margin-top: 40px; font-size: 0.6rem; color: #555; font-family:'Cinzel';">PRODUCED BY AZURE</div>
+    </div>
+
+    <div id="page-quiz" class="hidden">
+        <div class="quiz-container">
+            <div class="q-progress">QUESTION <span id="q-idx">01</span> / 08</div>
+            <div id="q-text" class="q-text"></div>
+            <div id="opt-box"></div>
+            <div class="nav-btns">
+                <button class="btn-nav" id="btn-prev" onclick="app.prev()"><span class="btn-cn" style="font-size:0.9rem">上一题</span></button>
+                <button class="btn-nav next" id="btn-next" onclick="app.next()" disabled><span class="btn-cn" style="font-size:0.9rem" id="next-txt">下一题</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-load" class="hidden" style="text-align:center;">
+        <div style="font-size:2.5rem; animation:float 1s infinite;">⏳</div>
+        <div style="font-family:'Cinzel'; letter-spacing:3px; font-size:0.7rem; margin-top:20px; color:var(--gold);">ANALYZING...</div>
+    </div>
+
+    <div id="page-result" class="hidden">
+        <div class="result-stage" id="capture-area">
+            <div class="ticket-card" id="main-ticket">
+                <div class="ticket-inner"></div>
+                <div class="cert-header">
+                    <span class="cert-title">Official Soul Certificate</span>
+                </div>
+
+                <div class="t-content">
+                    <div class="holder-row">Ticket Holder: <span class="holder-name" id="res-name">Name</span></div>
+                    
+                    <div>
+                        <span class="trait-tag" id="res-trait">RARE</span>
+                        <div class="main-icon" id="res-icon"></div>
+                        <h2 class="main-title" id="res-title">Title</h2>
+                        <div class="sub-title" id="res-sub">Subtitle</div>
+                    </div>
+
+                    <div class="stamp">
+                        <span class="stamp-t">Soulmate</span>
+                        <div class="stamp-v" id="res-mate">Mate</div>
+                    </div>
+
+                    <div class="music-bar" onclick="app.playMusic()">
+                        <div class="play-tri"></div>
+                        <div style="text-align:left;">
+                            <div style="font-weight:bold; font-size:0.8rem;" id="res-song">Song</div>
+                            <div style="font-size:0.65rem; opacity:0.7;" id="res-artist">Artist</div>
+                        </div>
+                    </div>
+
+                    <div class="desc" id="res-desc">Text...</div>
+
+                    <div class="footer">
+                        <div>DESIGNED BY <strong>AZURE</strong></div>
+                        <div style="opacity:0.6;">NO. <span id="res-id">2025</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-btns" id="ui-btns">
+            <button class="act-btn" onclick="app.copy()"><span class="btn-cn">复制文案</span><span class="btn-en">COPY</span></button>
+            <button class="act-btn pri" onclick="app.gen()"><span class="btn-cn">保存纪念</span><span class="btn-en">SAVE</span></button>
+        </div>
+        <div style="text-align:center; margin-top:25px; font-size:0.75rem; color:#666; cursor:pointer;" onclick="location.reload()">↺ 重新测试 / REPLAY</div>
+        <img id="img-output">
+    </div>
+</div>
+
+<script>
+const app = {
+    data: {
+        q: [
+            {t:"午夜钟声敲响，推开窗你希望看见什么？", a:["漫天无声的鹅毛大雪", "远处教堂未熄的微光", "空无一人昏黄的长街"]},
+            {t:"把今晚的氛围装进香水瓶，前调是？", a:["壁炉里噼啪的松木香", "肉桂与丁香的热红酒", "清冷刺骨的薄荷冰"]},
+            {t:"老唱片机空转，你随手放上一张？", a:["慵懒低沉的复古爵士", "圣洁空灵的唱诗班", "欢快跳跃的叮当曲"]},
+            {t:"树下有个无名礼盒，你隐约期待是？", a:["被时光尘封的旧记忆", "通往未知地的单程票", "让此刻暂停的魔法"]},
+            {t:"派对散场，炉火忽明忽暗，你的内心？", a:["繁华落尽后的空虚", "终于归于自我的静谧", "依然沉浸在欢笑余温"]},
+            {t:"如果这一年是部电影，结尾定格在？", a:["大雪中奔跑的背影", "爱人相拥的特写", "朋友举杯的群像"]},
+            {t:"跟随驯鹿留下的星尘，你希望抵达？", a:["从未长大的童话森林", "遗失在过去的拥抱", "未来的赛博都市"]},
+            {t:"此刻，你想把最后一片雪花寄给？", a:["懵懂笨拙的自己", "远在天边的某人", "即将相遇的陌生人"]}
+        ],
+        pool: {
+            n: [
+                {c:"姜饼人", e:"Gingerbread", i:"🍪", m:"热红酒"}, 
+                {c:"水晶球", e:"Snow Globe", i:"🔮", m:"初雪"}, 
+                {c:"驯鹿", e:"Reindeer", i:"🦌", m:"极光"}, 
+                {c:"初雪", e:"First Snow", i:"❄️", m:"水晶球"}, 
+                {c:"壁炉", e:"Fireplace", i:"🔥", m:"姜饼人"}, 
+                {c:"伯利恒之星", e:"Star", i:"🌟", m:"驯鹿"},
+                {c:"热红酒", e:"Mulled Wine", i:"🍷", m:"壁炉"}, 
+                {c:"极光", e:"Aurora", i:"🌌", m:"伯利恒之星"}
+            ],
+            adj: [
+                {c:"微醺的", e:"Tipsy"}, {c:"浪漫的", e:"Romantic"}, {c:"治愈的", e:"Healing"}, 
+                {c:"神秘的", e:"Mysterious"}, {c:"炽热的", e:"Fiery"}, {c:"纯真的", e:"Innocent"},
+                {c:"复古的", e:"Vintage"}, {c:"自由的", e:"Free"}
+            ],
+            s: [
+                {t:"Last Christmas", a:"Wham!"}, {t:"All I Want For Christmas Is You", a:"Mariah Carey"},
+                {t:"Christmas Lights", a:"Coldplay"}, {t:"Let It Snow", a:"Frank Sinatra"},
+                {t:"Snowman", a:"Sia"}, {t:"Silent Night", a:"Franz Gruber"}
+            ],
+            d: [
+                "你拥有感知幸福的天赋。在喧嚣的世界里，你总能守住内心的一方净土。你的灵魂并不孤独，因为在这个宇宙中，总有人能读懂你的奇奇怪怪，并觉得依然可爱。",
+                "你自带光芒，无需刻意寻找。你的存在本身就是对周围人最大的治愈，像冬日里的一杯热茶。请继续保持这份温暖，它是这颗星球上最稀缺的资源。",
+                "你追求极致的自由与真实。你不随波逐流，用独特的视角重新定义了这个节日。你不需要去适应这个世界，因为你的灵魂生来就是为了创造新的规则。",
+                "你比表现出来的样子更深情。你把所有的温柔都藏在细节里，只有真正懂你的人才能读懂。愿这个圣诞，那份同样深情的礼物，能准时抵达你的手中。"
+            ]
+        },
+        santa: {
+            trait: "LEGENDARY", icon: "🎅", title: "圣诞老人", titleEn: "The Legend",
+            match: "鲁道夫 (Rudolph)", song: "Jingle Bells", artist: "James Lord Pierpont",
+            desc: "HO HO HO! 恭喜你触发了仅有 0.01% 概率的传说级彩蛋！你不是在过圣诞节，你就是圣诞节本身。你慷慨、博爱，拥有给全世界带来快乐的魔力。"
+        }
+    },
+    state: { c:0, ans: new Array(8).fill(null), name:"", playing:false, link:"" },
+    
+    toggleBGM() {
+        const a = document.getElementById('bgm');
+        const b = document.getElementById('bgm-btn');
+        if(this.state.playing){ a.pause(); b.classList.remove('active'); document.getElementById('bgm-txt').innerText="BGM OFF"; }
+        else{ a.play().catch(()=>{}); b.classList.add('active'); document.getElementById('bgm-txt').innerText="BGM ON"; }
+        this.state.playing = !this.state.playing;
+    },
+
+    start() {
+        this.state.name = document.getElementById('username').value.trim() || "Traveler";
+        if(!this.state.playing) this.toggleBGM();
+        document.getElementById('page-home').classList.add('hidden');
+        document.getElementById('page-quiz').classList.remove('hidden');
+        this.render();
+    },
+
+    render() {
+        const q = this.data.q[this.state.c];
+        document.getElementById('q-idx').innerText = "0" + (this.state.c+1);
+        document.getElementById('q-text').innerText = q.t;
+        const box = document.getElementById('opt-box');
+        box.innerHTML = '';
+        q.a.forEach((t, i) => {
+            const d = document.createElement('div');
+            d.className = 'option';
+            if(this.state.ans[this.state.c] === i) d.classList.add('selected');
+            d.innerHTML = `<span>${t}</span>${this.state.ans[this.state.c] === i ? '<span>✦</span>' : ''}`;
+            d.style.animation = `slideUp 0.5s ease forwards ${i*0.1}s`;
+            d.onclick = () => { this.state.ans[this.state.c] = i; this.render(); };
+            box.appendChild(d);
+        });
+        
+        document.getElementById('btn-prev').style.visibility = this.state.c===0?'hidden':'visible';
+        const nBtn = document.getElementById('btn-next');
+        nBtn.disabled = this.state.ans[this.state.c] === null;
+        document.getElementById('next-txt').innerText = this.state.c===7 ? "揭晓灵魂" : "下一题";
+    },
+
+    prev() { if(this.state.c>0){ this.state.c--; this.render(); } },
+    next() { if(this.state.c<7){ this.state.c++; this.render(); } else { this.calc(); } },
+
+    calc() {
+        document.getElementById('page-quiz').classList.add('hidden');
+        document.getElementById('page-load').classList.remove('hidden');
+        setTimeout(() => this.show(), 1800);
+    },
+
+    show() {
+        document.getElementById('page-load').classList.add('hidden');
+        document.getElementById('page-result').classList.remove('hidden');
+        document.getElementById('res-name').innerText = this.state.name;
+        
+        const isEgg = this.state.ans.every(x => x===0);
+        if(isEgg) {
+            const d = this.data.santa;
+            document.getElementById('main-ticket').classList.add('legendary');
+            document.getElementById('res-trait').innerText = d.trait;
+            document.getElementById('res-icon').innerText = d.icon;
+            document.getElementById('res-title').innerText = d.title;
+            document.getElementById('res-sub').innerText = d.titleEn;
+            document.getElementById('res-mate').innerText = d.match;
+            document.getElementById('res-song').innerText = d.song;
+            document.getElementById('res-artist').innerText = d.artist;
+            document.getElementById('res-desc').innerText = d.desc;
+            this.state.link = "https://y.qq.com/n/ryqq/search?w=Jingle%20Bells";
+        } else {
+            const h = this.state.ans.reduce((a,b,i)=>a+b*Math.pow(3,i),0);
+            const pool = this.data.pool;
+            const n = pool.n[(h*7)%8];
+            const adj = pool.adj[h%8];
+            const s = pool.s[(h*13)%6];
+            const d = pool.d[(h*3)%4];
+
+            document.getElementById('res-trait').innerText = adj.e.toUpperCase() + " SOUL";
+            document.getElementById('res-icon').innerText = n.i;
+            document.getElementById('res-title').innerText = adj.c + n.c;
+            document.getElementById('res-sub').innerText = `The ${adj.e} ${n.e}`;
+            document.getElementById('res-mate').innerText = n.m;
+            document.getElementById('res-song').innerText = s.t;
+            document.getElementById('res-artist').innerText = s.a;
+            document.getElementById('res-desc').innerText = d;
+            document.getElementById('res-id').innerText = String(h).padStart(4,'0');
+            this.state.link = `https://y.qq.com/n/ryqq/search?w=${encodeURIComponent(s.t+' '+s.a)}`;
+        }
+    },
+
+    playMusic() { window.open(this.state.link); },
+    copy() {
+        navigator.clipboard.writeText(`我的圣诞灵魂是【${document.getElementById('res-title').innerText}】🎄\n测测你的：${window.location.href}`)
+        .then(()=>alert("已复制文案!"))
+        .catch(()=>alert("复制失败，请手动分享"));
+    },
+    gen() {
+        const btn = document.querySelector('.act-btn.pri .btn-cn');
+        const old = btn.innerText;
+        btn.innerText = "生成中...";
+        const t = document.getElementById('capture-area');
+        document.fonts.ready.then(() => {
+            html2canvas(document.getElementById('main-ticket'), {scale:3, backgroundColor:null, useCORS:true}).then(c => {
+                const img = document.getElementById('img-output');
+                img.src = c.toDataURL();
+                img.style.display = 'block';
+                document.getElementById('ui-btns').style.display = 'none';
+                t.style.display = 'none';
+            });
+        });
+    }
+};
+</script>
+</body>
+</html>
